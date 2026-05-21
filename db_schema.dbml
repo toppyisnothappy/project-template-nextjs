@@ -1,0 +1,62 @@
+// MenuOS DBML Schema Definition
+// Copy and paste this file content into https://dbdiagram.io to instantly
+// generate, view, and export a stunning interactive ER diagram!
+
+Table menus {
+  id varchar [primary key]
+  name varchar
+  description text
+}
+
+Table menu_items {
+  id integer [primary key]
+  label varchar
+  icon varchar
+  path varchar
+  parent_id integer
+  menu_id varchar
+  sort_order integer
+}
+
+Table users {
+  id varchar [primary key]
+  name varchar
+  email varchar [unique]
+  avatar_color varchar
+}
+
+Table groups {
+  id varchar [primary key]
+  name varchar
+  description text
+  color varchar
+}
+
+Table user_groups {
+  user_id varchar [primary key]
+  group_id varchar [primary key]
+}
+
+Table group_permissions {
+  group_id varchar [primary key]
+  menu_item_id integer [primary key]
+}
+
+Table user_overrides {
+  user_id varchar [primary key]
+  menu_item_id integer [primary key]
+  override_type varchar
+}
+
+// Relationships & Foreign Key Constraints
+Ref: menu_items.parent_id > menu_items.id [delete: cascade]
+Ref: menu_items.menu_id > menus.id [delete: cascade]
+
+Ref: user_groups.user_id > users.id [delete: cascade]
+Ref: user_groups.group_id > groups.id [delete: cascade]
+
+Ref: group_permissions.group_id > groups.id [delete: cascade]
+Ref: group_permissions.menu_item_id > menu_items.id [delete: cascade]
+
+Ref: user_overrides.user_id > users.id [delete: cascade]
+Ref: user_overrides.menu_item_id > menu_items.id [delete: cascade]
